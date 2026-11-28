@@ -1,7 +1,7 @@
 # Render deploy config. Secrets (sync: false) are entered in the Render dashboard.
 services:
   - type: web
-    name: secure-share-backend
+    name: criptify-backend
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt

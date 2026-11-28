@@ -28,7 +28,7 @@ async def lifespan(_app: FastAPI):
     scheduler.shutdown()
 
 
-app = FastAPI(title="Secure Share API", lifespan=lifespan)
+app = FastAPI(title="Criptify API", lifespan=lifespan)
 
 app.middleware("http")(rate_limit)
 app.add_middleware(  # added last = runs first, so even 429 replies carry CORS headers
