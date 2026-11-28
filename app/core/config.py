@@ -29,6 +29,9 @@ ESCALATION_HOURS = float(os.getenv("ESCALATION_HOURS", "24"))
 RATE_LIMIT = 1000
 RATE_WINDOW_SECONDS = 3600
 
+# Seconds a logged-in user is remembered before checking Supabase again.
+USER_CACHE_SECONDS = 300
+
 # Tiers: 1 = Member, 2 = Manager, 3 = Admin.
 MAX_TIER = 3
 
