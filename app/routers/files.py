@@ -10,7 +10,7 @@ from uuid import uuid4
 from fastapi import APIRouter, Depends, Header, HTTPException, Response, UploadFile
 
 from app.core.auth import current_user
-from app.core.config import BUCKET, MAX_TIER
+from app.core.config import BUCKET, MAX_TIER, MAX_UPLOAD_BYTES
 from app.core.db import supabase
 from app.crypto import aes
 from app.crypto.encoding import from_b64, to_b64
@@ -38,8 +38,11 @@ def list_files(user=Depends(current_user)):
 
 
 @router.post("")
-async def upload(file: UploadFile, user=Depends(current_user)):
-    data = await file.read()
+def upload(file: UploadFile, user=Depends(current_user)):
+    # Plain def: runs on a worker thread, so a large upload never blocks other requests.
+    data = file.file.read(MAX_UPLOAD_BYTES + 1)
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(413, f"File too large (max {MAX_UPLOAD_BYTES // 1024 // 1024} MB)")
     digest = sha256(data)
     signature = sign(user_private_key(user), digest.encode())
 

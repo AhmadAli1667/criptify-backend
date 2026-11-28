@@ -22,6 +22,9 @@ KEY_ENCRYPTION_KEY = os.environ["KEY_ENCRYPTION_KEY"]
 
 BUCKET = "encrypted-files"
 
+# Largest file accepted (Supabase free storage allows 50 MB per file).
+MAX_UPLOAD_BYTES = 50 * 1024 * 1024
+
 # Hours a request waits before moving to the next tier. Set to 0.01 for a quick demo.
 ESCALATION_HOURS = float(os.getenv("ESCALATION_HOURS", "24"))
 
