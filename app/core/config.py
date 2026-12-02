@@ -38,5 +38,12 @@ USER_CACHE_SECONDS = 300
 # Tiers: 1 = Member, 2 = Manager, 3 = Admin.
 MAX_TIER = 3
 
-# How long an access token lives, based on the requester's tier.
+# Hours an approved request stays open to be used, based on the requester's tier.
+# A download can be used once in that time.
 TOKEN_HOURS = {1: 1, 2: 6, 3: 24}
+
+# Minutes a preview stays open once started, based on the requester's tier.
+PREVIEW_MINUTES = {1: 10, 2: 30, 3: 60}
+
+# File types the app can show in its read-only viewer.
+PREVIEW_TYPES = ("text/", "image/", "video/", "audio/", "application/pdf", "application/json")

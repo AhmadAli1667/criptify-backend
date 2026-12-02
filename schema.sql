@@ -35,6 +35,8 @@ create table access_requests (
   decided_by        uuid references profiles on delete set null,
   decided_at        timestamptz,
   expires_at        timestamptz,                 -- access end time once approved
+  access_mode       text not null default 'download' check (access_mode in ('download', 'preview')),
+  used_at           timestamptz,                 -- download done, or preview session started
   created_at        timestamptz not null default now()
 );
 
